@@ -28,7 +28,7 @@
             <tbody>
                 {% for job in jobs %}
                 <tr id="item-{{ job.id }}">
-                    <td>{{ job.id }}</td>
+                    <td>{{ loop.index }}</td>
                     <td>{{ job.company }}</td>
                     <td>{{ job.role }}</td>
                     <td>{{ job.date_applied.strftime('%Y-%m-%d') }}</td>
