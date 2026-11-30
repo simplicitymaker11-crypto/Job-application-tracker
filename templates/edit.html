@@ -11,7 +11,7 @@
     <h1>Edit Job Application</h1>
     
     <form action="/edit/{{ job_to_edit.id }}" class="job_form_input" method="POST">
-        
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div id="item1">
         <label for="company">Company </label>
         <input type="text" id="company" name="company" value="{{ job_to_edit.company }}" required>

@@ -44,7 +44,8 @@ h1{
     flex-shrink: 0;
 }
 
-.header-nav a {
+.header-nav a 
+{
     text-decoration: none;
     margin: 0;
     padding: 10px 12px;
@@ -74,10 +75,28 @@ h1{
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.search-form:focus-within {
-    border-color: #888;
-    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+.header-nav .logout-button {
+     
+    margin: 0;
+    padding: 10px 12px;
+    color: #888888;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
 }
+
+
+.header-nav .logout-button:hover {
+    background-color: red;
+    color: f7f7f7;
+}
+
 
 .search-form input {
     flex: 1;

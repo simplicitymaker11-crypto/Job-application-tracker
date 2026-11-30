@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | Job Application Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body.auth-page {
+            margin: 0;
+            min-height: 100vh;
+            background: #f3f6fa;
+            color: #172b3a;
+            font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+        }
+
+        .auth-topbar {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 22px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .auth-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #172b3a;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .auth-topbar p {
+            margin: 0;
+            color: #667788;
+            font-size: 14px;
+        }
+
+        .auth-topbar a.auth-nav-link,
+        .auth-switch a {
+            color: #294766;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-topbar a.auth-nav-link:hover,
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .auth-layout {
+            width: min(1120px, calc(100% - 40px));
+            margin: 22px auto 56px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(340px, 460px);
+            align-items: center;
+            gap: clamp(36px, 8vw, 100px);
+        }
+
+        .auth-copy {
+            max-width: 520px;
+        }
+
+        .auth-kicker {
+            margin: 0 0 14px;
+            color: #496b8c;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .auth-copy h1 {
+            margin: 0 0 18px;
+            color: #172b3a;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            line-height: 1.08;
+            letter-spacing: -0.04em;
+        }
+
+        .auth-copy > p:last-child {
+            max-width: 460px;
+            color: #657687;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .auth-card {
+            padding: clamp(24px, 5vw, 40px);
+            background: #fff;
+            border: 1px solid #e4eaf0;
+            border-radius: 20px;
+            box-shadow: 0 18px 50px rgba(23, 43, 58, 0.09);
+        }
+
+        .auth-card h2 {
+            margin: 0 0 8px;
+            color: #172b3a;
+            font-size: 27px;
+            letter-spacing: -0.03em;
+        }
+
+        .auth-description {
+            margin: 0 0 26px;
+            color: #718091;
+            line-height: 1.6;
+        }
+
+        .auth-message {
+            margin: 0 0 18px;
+            padding: 12px 14px;
+            color: #8b2e2e;
+            background: #fff1f1;
+            border: 1px solid #f2d4d4;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .auth-field {
+            margin-bottom: 18px;
+        }
+
+        .auth-field label {
+            display: block;
+            margin-bottom: 7px;
+            color: #26394a;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .auth-field input {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 48px;
+            padding: 11px 13px;
+            color: #172b3a;
+            background: #fff;
+            border: 1px solid #d9e1e8;
+            border-radius: 10px;
+            font: inherit;
+            font-size: 15px;
+        }
+
+        .auth-field input:focus {
+            border-color: #496b8c;
+            outline: 3px solid rgba(73, 107, 140, 0.16);
+        }
+
+        .auth-submit {
+            width: 100%;
+            min-height: 48px;
+            margin-top: 4px;
+            color: #fff;
+            background: #294766;
+            border: 0;
+            border-radius: 10px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .auth-submit:hover {
+            background: #1f3852;
+            transform: translateY(-1px);
+        }
+
+        .auth-submit:focus-visible {
+            outline: 3px solid rgba(41, 71, 102, 0.3);
+            outline-offset: 3px;
+        }
+
+        .auth-switch {
+            margin: 22px 0 0;
+            color: #718091;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            .auth-layout {
+                max-width: 520px;
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .auth-copy {
+                text-align: center;
+            }
+
+            .auth-copy > p:last-child {
+                margin-right: auto;
+                margin-left: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-topbar,
+            .auth-layout {
+                width: min(100% - 28px, 520px);
+            }
+
+            .auth-brand span {
+                font-size: 14px;
+            }
+
+            .auth-topbar p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+    <header class="auth-topbar">
+        <a class="auth-brand" href="{{ url_for('home') }}">
+            <img
+                src="{{ url_for('static', filename='logoAsset 6@4x-8.png') }}"
+                alt="">
+            <span>Job Application Tracker</span>
+        </a>
+
+        <p>
+            New here?
+            <a class="auth-nav-link" href="{{ url_for('register') }}">Create account</a>
+        </p>
+    </header>
+
+    <main class="auth-layout">
+        <section class="auth-copy" aria-labelledby="page-title">
+            <p class="auth-kicker">Welcome back</p>
+            <h1 id="page-title">Pick up where your job search left off.</h1>
+            <p>Sign in to see your applications and keep your next steps organized.</p>
+        </section>
+
+        <section class="auth-card" aria-labelledby="form-title">
+            <h2 id="form-title">Sign in</h2>
+            <p class="auth-description">Use the email and password for your account.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div aria-live="polite">
+                        {% for category, message in messages %}
+                            <p class="auth-message" role="alert">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="auth-field">
+                    <label for="email">Email address</label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        value="{{ request.form.get('email', '') }}"
+                        autocomplete="email"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">Password</label>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <button class="auth-submit" type="submit">Sign in</button>
+            </form>
+
+            <p class="auth-switch">
+                Don’t have an account?
+                <a href="{{ url_for('register') }}">Create one</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>

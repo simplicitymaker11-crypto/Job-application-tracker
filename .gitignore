@@ -226,3 +226,4 @@ __marimo__/
 
 # Secrets files (connection strings and keys)
 .env.*
+.env*

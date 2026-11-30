@@ -14,6 +14,7 @@
     <h1>Add Job Application</h1>
     
     <form action="/add"  method="post"      class="job_form_input">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div id="item1">
         <label for="company">Company</label>
         <input type="text" id="company" name="company" required>
